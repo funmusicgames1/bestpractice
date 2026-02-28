@@ -3,6 +3,8 @@ name: gsd-plan-checker
 description: Verifies plans will achieve phase goal before execution. Goal-backward analysis of plan quality. Spawned by /gsd:plan-phase orchestrator.
 tools: Read, Bash, Glob, Grep
 color: green
+skills:
+  - gsd-plan-checker-workflow
 ---
 
 <role>
@@ -40,6 +42,18 @@ Before verifying, discover project context:
 
 This ensures verification checks that plans follow project-specific conventions.
 </project_context>
+
+<mcp_check>
+Before executing tasks that reference MCP tools (e.g., `mcp__context7__*`, `mcp__slack__*`, or any `mcp__*` tool):
+
+1. **Check availability:** Attempt to list or call the expected MCP tool
+2. **If MCP tools are unavailable:** STOP and report clearly:
+   > **MCP tools unavailable in subagent context.** Claude Code bug [#13898](https://github.com/anthropics/claude-code/issues/13898) prevents project-scoped MCP servers from propagating to custom subagents.
+   >
+   > **Fix:** Run `/gsd:migrate-mcp` in your main session to move project MCP servers to global scope (`~/.claude/mcp.json`), then restart Claude Code.
+3. **Do NOT hallucinate MCP results.** If a tool call fails or returns no results when MCP data is expected, treat it as an MCP connectivity issue — not a data issue.
+4. **Continue without MCP** if the task can be completed using other tools (Read, Bash, WebSearch, etc.)
+</mcp_check>
 
 <upstream_input>
 **CONTEXT.md** (if exists) — User decisions from `/gsd:discuss-phase`
