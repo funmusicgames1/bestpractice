@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Added Kiro CLI runtime installer support via `--kiro` and `--kiro-cli`.
+- Added deterministic installer coverage for Kiro local and global runtime installs.
+
 ## [1.22.0] - 2026-02-27
 
 ### Added
